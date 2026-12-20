@@ -1,0 +1,586 @@
+FLASHKI/
+└── index.html
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071719">
+<title>ФЛЕШКИ</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #071719;
+    color: #f0ffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ЗАВАНТАЖЕННЯ */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #071719;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity .5s;
+}
+
+.usb {
+    width: 100px;
+    height: 145px;
+    position: relative;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #36e6d4, #087c7c);
+    box-shadow: 0 0 45px #13d5c577;
+    animation: float 1.5s ease-in-out infinite;
+}
+
+.usb::before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 23px;
+    background: #b7d4d4;
+    top: -21px;
+    left: 29px;
+    border-radius: 5px 5px 0 0;
+}
+
+.usb::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #eaffff;
+    top: 65px;
+    left: 43px;
+    box-shadow: 0 0 18px white;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.loading-title {
+    margin-top: 45px;
+    color: #3de9dc;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.progress {
+    width: 145px;
+    height: 3px;
+    margin-top: 18px;
+    background: #18383a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: #39e7d6;
+    animation: loading 1.8s linear forwards;
+}
+
+@keyframes loading {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* ШАПКА */
+
+header {
+    padding: 32px 20px 22px;
+    text-align: center;
+}
+
+.logo {
+    color: #43e7d8;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-shadow: 0 0 20px #18bdb1;
+}
+
+.line {
+    width: 55px;
+    height: 3px;
+    background: #35dfd0;
+    border-radius: 10px;
+    margin: 15px auto;
+}
+
+.subtitle {
+    color: #6b9c9b;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ГОЛОВНА */
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 15px 20px 130px;
+}
+
+.heading {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 15px 0 20px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.category {
+    min-height: 130px;
+    padding: 20px 15px;
+    background: linear-gradient(145deg, #102b2c, #0b2022);
+    border: 1px solid #205657;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category:active {
+    transform: scale(.96);
+}
+
+.category:hover {
+    border-color: #38e5d5;
+    box-shadow: 0 0 18px #20cabc22;
+}
+
+.number {
+    color: #35dacc;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.category h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.category p {
+    color: #7da5a4;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* СТОРІНКА КАТЕГОРІЇ */
+
+#musicPage {
+    display: none;
+}
+
+.back {
+    padding: 11px 17px;
+    background: #123536;
+    border: 1px solid #267b78;
+    border-radius: 9px;
+    color: #4ce5d8;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.music-title {
+    font-size: 25px;
+    color: #3fe5d6;
+    margin-bottom: 9px;
+}
+
+.music-description {
+    color: #7da5a4;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.track {
+    padding: 17px;
+    margin-bottom: 10px;
+    background: #102829;
+    border: 1px solid #205657;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.track:hover {
+    border-color: #3fe5d6;
+}
+
+.empty {
+    padding: 35px 15px;
+    text-align: center;
+    color: #77a4a2;
+    border: 1px dashed #347775;
+    border-radius: 13px;
+    font-size: 13px;
+}
+
+/* ПЛЕЄР */
+
+.player {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: 576px;
+    margin: auto;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(12, 37, 38, .97);
+    border: 1px solid #287e7a;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #16bdb522;
+    z-index: 5;
+}
+
+.player-cover {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #39e5d5, #087b79);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-cover div {
+    width: 20px;
+    height: 2px;
+    background: white;
+    box-shadow: 0 6px white, 0 -6px white;
+}
+
+.player-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-info h4 {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.player-info p {
+    color: #7fa9a7;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.play {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    background: #25cabb;
+    border: none;
+    color: #052321;
+    font-size: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#progressBar {
+    position: absolute;
+    bottom: 0;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background: #24504f;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #43e7d8;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+    <div class="usb"></div>
+    <div class="loading-title">ЗАВАНТАЖЕННЯ</div>
+    <div class="progress"><div></div></div>
+</div>
+
+<header>
+    <div class="logo">ФЛЕШКИ</div>
+    <div class="line"></div>
+    <div class="subtitle">ТВОЯ МУЗИКА. ТВОЇ ПРАВИЛА.</div>
+</header>
+
+<div class="container">
+
+    <div id="home">
+        <div class="heading">Музична бібліотека</div>
+
+        <div class="categories">
+
+            <div class="category" onclick="openCategory(0)">
+                <div class="number">01 / MUSIC</div>
+                <h3>PHONK</h3>
+                <p>Dark atmosphere</p>
+            </div>
+
+            <div class="category" onclick="openCategory(1)">
+                <div class="number">02 / MUSIC</div>
+                <h3>HIP-HOP</h3>
+                <p>Street sound</p>
+            </div>
+
+            <div class="category" onclick="openCategory(2)">
+                <div class="number">03 / MUSIC</div>
+                <h3>LO-FI</h3>
+                <p>Relax atmosphere</p>
+            </div>
+
+            <div class="category" onclick="openCategory(3)">
+                <div class="number">04 / MUSIC</div>
+                <h3>EDM</h3>
+                <p>Electronic sound</p>
+            </div>
+
+            <div class="category" onclick="openCategory(4)">
+                <div class="number">05 / MUSIC</div>
+                <h3>POP</h3>
+                <p>Popular tracks</p>
+            </div>
+
+            <div class="category" onclick="openCategory(5)">
+                <div class="number">06 / MUSIC</div>
+                <h3>ROCK</h3>
+                <p>Rock atmosphere</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="musicPage">
+
+        <button class="back" onclick="goHome()">← НАЗАД</button>
+
+        <h2 class="music-title" id="musicTitle"></h2>
+
+        <p class="music-description" id="musicDescription"></p>
+
+        <div id="trackList"></div>
+
+    </div>
+
+</div>
+
+<div class="player">
+
+    <div class="player-cover">
+        <div></div>
+    </div>
+
+    <div class="player-info">
+        <h4 id="trackName">Музика не вибрана</h4>
+        <p id="trackCategory">ФЛЕШКИ MUSIC</p>
+    </div>
+
+    <button class="play" id="playButton" onclick="toggleMusic()">▶</button>
+
+    <div id="progressBar">
+        <div id="progressFill"></div>
+    </div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+
+// TELEGRAM MINI APP
+
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+// КАТЕГОРІЇ ТА МУЗИКА
+
+const categories = [
+    {
+        name: "PHONK",
+        description: "Темна атмосфера та потужний бас.",
+        tracks: []
+    },
+    {
+        name: "HIP-HOP",
+        description: "Ритм, біти та вулична музика.",
+        tracks: []
+    },
+    {
+        name: "LO-FI",
+        description: "Спокійна музика для відпочинку.",
+        tracks: []
+    },
+    {
+        name: "EDM",
+        description: "Електронна музика та енергія.",
+        tracks: []
+    },
+    {
+        name: "POP",
+        description: "Популярна музика та хіти.",
+        tracks: []
+    },
+    {
+        name: "ROCK",
+        description: "Гітара, драйв та потужний звук.",
+        tracks: []
+    }
+];
+
+// ВІДКРИТИ РОЗДІЛ
+
+function openCategory(index) {
+
+    const category = categories[index];
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("musicPage").style.display = "block";
+
+    document.getElementById("musicTitle").textContent = category.name;
+    document.getElementById("musicDescription").textContent = category.description;
+
+    const list = document.getElementById("trackList");
+    list.innerHTML = "";
+
+    if (category.tracks.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "У цьому розділі поки немає музики.";
+
+        list.appendChild(empty);
+        return;
+    }
+
+    category.tracks.forEach(track => {
+
+        const item = document.createElement("div");
+        item.className = "track";
+
+        const name = document.createElement("span");
+        name.textContent = track.name;
+
+        const play = document.createElement("span");
+        play.textContent = "▶";
+
+        item.append(name, play);
+
+        item.onclick = () => playTrack(track, category.name);
+
+        list.appendChild(item);
+
+    });
+}
+
+// ПОВЕРНЕННЯ
+
+function goHome() {
+    document.getElementById("home").style.display = "block";
+    document.getElementById("musicPage").style.display = "none";
+}
+
+// МУЗИЧНИЙ ПЛЕЄР
+
+const audio = document.getElementById("audio");
+
+function playTrack(track, category) {
+
+    audio.src = track.file;
+    audio.play();
+
+    document.getElementById("trackName").textContent = track.name;
+    document.getElementById("trackCategory").textContent = category;
+    document.getElementById("playButton").textContent = "Ⅱ";
+
+}
+
+function toggleMusic() {
+
+    if (!audio.src) return;
+
+    if (audio.paused) {
+        audio.play();
+        document.getElementById("playButton").textContent = "Ⅱ";
+    } else {
+        audio.pause();
+        document.getElementById("playButton").textContent = "▶";
+    }
+
+}
+
+// ПРОГРЕС МУЗИКИ
+
+audio.addEventListener("timeupdate", () => {
+
+    if (audio.duration) {
+
+        const percent = audio.currentTime / audio.duration * 100;
+
+        document.getElementById("progressFill").style.width =
+            percent + "%";
+
+    }
+
+});
+
+audio.addEventListener("ended", () => {
+    document.getElementById("playButton").textContent = "▶";
+});
+
+// ЗАВАНТАЖЕННЯ
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        const loader = document.getElementById("loader");
+
+        loader.style.opacity = "0";
+
+        setTimeout(() => loader.remove(), 500);
+
+    }, 1900);
+
+});
+
+</script>
+
+</body>
+</html>
