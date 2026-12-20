@@ -1,585 +1,569 @@
-FLASHKI/
-└── index.html
 
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071719">
-<title>ФЛЕШКИ</title>
+<title>ФЛЕШКИ — Музика в дорогу</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
+:root {
+  --bg: #080e12;
+  --card: #101a20;
+  --teal: #20d5c1;
+  --text: #f2f7f7;
+  --muted: #8c9b9f;
+  --border: #203238;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    background: #071719;
-    color: #f0ffff;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  padding-bottom: 35px;
 }
 
-/* ЗАВАНТАЖЕННЯ */
-
-#loader {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #071719;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    transition: opacity .5s;
+button, input, select {
+  font: inherit;
 }
-
-.usb {
-    width: 100px;
-    height: 145px;
-    position: relative;
-    border-radius: 17px;
-    background: linear-gradient(145deg, #36e6d4, #087c7c);
-    box-shadow: 0 0 45px #13d5c577;
-    animation: float 1.5s ease-in-out infinite;
-}
-
-.usb::before {
-    content: "";
-    position: absolute;
-    width: 42px;
-    height: 23px;
-    background: #b7d4d4;
-    top: -21px;
-    left: 29px;
-    border-radius: 5px 5px 0 0;
-}
-
-.usb::after {
-    content: "";
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background: #eaffff;
-    top: 65px;
-    left: 43px;
-    box-shadow: 0 0 18px white;
-}
-
-@keyframes float {
-    50% { transform: translateY(-12px); }
-}
-
-.loading-title {
-    margin-top: 45px;
-    color: #3de9dc;
-    font-size: 12px;
-    letter-spacing: 5px;
-}
-
-.progress {
-    width: 145px;
-    height: 3px;
-    margin-top: 18px;
-    background: #18383a;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress div {
-    height: 100%;
-    background: #39e7d6;
-    animation: loading 1.8s linear forwards;
-}
-
-@keyframes loading {
-    from { width: 0; }
-    to { width: 100%; }
-}
-
-/* ШАПКА */
 
 header {
-    padding: 32px 20px 22px;
-    text-align: center;
+  padding: 25px 20px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-    color: #43e7d8;
-    font-size: 31px;
-    font-weight: 800;
-    letter-spacing: 6px;
-    text-shadow: 0 0 20px #18bdb1;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.line {
-    width: 55px;
-    height: 3px;
-    background: #35dfd0;
-    border-radius: 10px;
-    margin: 15px auto;
+.logo span {
+  color: var(--teal);
 }
 
-.subtitle {
-    color: #6b9c9b;
-    font-size: 10px;
-    letter-spacing: 3px;
+.header-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
 }
 
-/* ГОЛОВНА */
-
-.container {
-    max-width: 600px;
-    margin: auto;
-    padding: 15px 20px 130px;
+.header-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: #102c2d;
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+  font-size: 21px;
 }
 
-.heading {
-    font-size: 19px;
-    font-weight: 600;
-    margin: 15px 0 20px;
+.hero {
+  margin: 15px 16px 28px;
+  padding: 25px 20px;
+  border: 1px solid #17403f;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #102d30, #101b21 75%);
+  position: relative;
+  overflow: hidden;
 }
 
-.categories {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
+.hero::after {
+  content: "♫";
+  position: absolute;
+  right: 15px;
+  top: 5px;
+  font-size: 110px;
+  color: rgba(32,213,193,.09);
 }
 
-.category {
-    min-height: 130px;
-    padding: 20px 15px;
-    background: linear-gradient(145deg, #102b2c, #0b2022);
-    border: 1px solid #205657;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: .2s;
+.hero small {
+  color: var(--teal);
+  letter-spacing: 2px;
+  font-weight: bold;
 }
 
-.category:active {
-    transform: scale(.96);
+.hero h1 {
+  font-size: 27px;
+  line-height: 1.2;
+  margin: 15px 0 10px;
+  max-width: 240px;
 }
 
-.category:hover {
-    border-color: #38e5d5;
-    box-shadow: 0 0 18px #20cabc22;
+.hero p {
+  color: #a8b8ba;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 245px;
 }
 
-.number {
-    color: #35dacc;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
+.section {
+  padding: 0 16px;
+  margin-top: 27px;
 }
 
-.category h3 {
-    font-size: 16px;
-    font-weight: 600;
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
 }
 
-.category p {
-    color: #7da5a4;
-    font-size: 11px;
-    margin-top: 8px;
+.section-heading h2 {
+  font-size: 20px;
 }
 
-/* СТОРІНКА КАТЕГОРІЇ */
-
-#musicPage {
-    display: none;
+.section-heading span {
+  font-size: 12px;
+  color: var(--teal);
 }
 
-.back {
-    padding: 11px 17px;
-    background: #123536;
-    border: 1px solid #267b78;
-    border-radius: 9px;
-    color: #4ce5d8;
-    cursor: pointer;
-    margin-bottom: 25px;
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.music-title {
-    font-size: 25px;
-    color: #3fe5d6;
-    margin-bottom: 9px;
+.product {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
 }
 
-.music-description {
-    color: #7da5a4;
-    font-size: 13px;
-    margin-bottom: 25px;
+.product-picture {
+  height: 125px;
+  background: linear-gradient(145deg, #193337, #10191e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 61px;
+  position: relative;
 }
 
-.track {
-    padding: 17px;
-    margin-bottom: 10px;
-    background: #102829;
-    border: 1px solid #205657;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    cursor: pointer;
+.product-picture small {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  font-size: 10px;
+  color: var(--teal);
+  background: #0b2426;
+  padding: 5px 8px;
+  border-radius: 7px;
 }
 
-.track:hover {
-    border-color: #3fe5d6;
+.product-info {
+  padding: 12px;
 }
 
-.empty {
-    padding: 35px 15px;
-    text-align: center;
-    color: #77a4a2;
-    border: 1px dashed #347775;
-    border-radius: 13px;
-    font-size: 13px;
+.product-info h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
 }
 
-/* ПЛЕЄР */
-
-.player {
-    position: fixed;
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    max-width: 576px;
-    margin: auto;
-    padding: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(12, 37, 38, .97);
-    border: 1px solid #287e7a;
-    border-radius: 15px;
-    box-shadow: 0 0 25px #16bdb522;
-    z-index: 5;
+.genre {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  min-height: 32px;
 }
 
-.player-cover {
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    border-radius: 9px;
-    background: linear-gradient(145deg, #39e5d5, #087b79);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.capacity {
+  font-size: 11px;
+  color: var(--teal);
+  margin: 8px 0;
 }
 
-.player-cover div {
-    width: 20px;
-    height: 2px;
-    background: white;
-    box-shadow: 0 6px white, 0 -6px white;
+.price {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 12px;
 }
 
-.player-info {
-    flex: 1;
-    min-width: 0;
+.buy-btn {
+  width: 100%;
+  border: none;
+  background: var(--teal);
+  color: #061514;
+  padding: 11px 5px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 12px;
 }
 
-.player-info h4 {
-    font-size: 13px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.buy-btn:active {
+  opacity: .75;
 }
 
-.player-info p {
-    color: #7fa9a7;
-    font-size: 11px;
-    margin-top: 5px;
+.support {
+  margin: 15px 16px;
+  padding: 19px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
 }
 
-.play {
-    width: 39px;
-    height: 39px;
-    flex-shrink: 0;
-    background: #25cabb;
-    border: none;
-    color: #052321;
-    font-size: 16px;
-    border-radius: 50%;
-    cursor: pointer;
+.support h2 {
+  font-size: 18px;
+  margin-bottom: 9px;
 }
 
-#progressBar {
-    position: absolute;
-    bottom: 0;
-    left: 14px;
-    right: 14px;
-    height: 2px;
-    background: #24504f;
+.support p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
 }
 
-#progressFill {
-    width: 0%;
-    height: 100%;
-    background: #43e7d8;
+.support a {
+  color: var(--teal);
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.footer {
+  text-align: center;
+  color: #607276;
+  font-size: 11px;
+  margin-top: 30px;
+}
+
+/* ORDER WINDOW */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,.78);
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  background: #101a20;
+  border: 1px solid var(--border);
+  border-radius: 23px 23px 0 0;
+  padding: 23px 19px 30px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-top h2 {
+  font-size: 21px;
+}
+
+.close {
+  border: none;
+  color: white;
+  background: #26343a;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.selected-product {
+  background: #15302f;
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 18px;
+  color: var(--teal);
+  font-size: 14px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  color: #aab9bb;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 13px;
+  background: #091216;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+.field input:focus, .field select:focus {
+  border-color: var(--teal);
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  background: var(--teal);
+  color: #061514;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.notice {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  padding: 16px;
+  background: #123b35;
+  border: 1px solid var(--teal);
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notice.show {
+  display: block;
 }
 </style>
 </head>
 
 <body>
 
-<div id="loader">
-    <div class="usb"></div>
-    <div class="loading-title">ЗАВАНТАЖЕННЯ</div>
-    <div class="progress"><div></div></div>
-</div>
-
 <header>
-    <div class="logo">ФЛЕШКИ</div>
-    <div class="line"></div>
-    <div class="subtitle">ТВОЯ МУЗИКА. ТВОЇ ПРАВИЛА.</div>
+  <div>
+    <div class="logo">ФЛЕШ<span>КИ</span></div>
+    <div class="header-label">МУЗИКА В ДОРОГУ</div>
+  </div>
+  <div class="header-icon">♫</div>
 </header>
 
-<div class="container">
+<section class="hero">
+  <small>ТВОЯ МУЗИКА. ТВОЯ ДОРОГА.</small>
+  <h1>Улюблена музика завжди поруч</h1>
+  <p>Готові музичні збірки на USB-флешках для автомобіля та подорожей.</p>
+</section>
 
-    <div id="home">
-        <div class="heading">Музична бібліотека</div>
+<section class="section">
+  <div class="section-heading">
+    <h2>Наш каталог</h2>
+    <span>ТЕСТОВІ ТОВАРИ</span>
+  </div>
 
-        <div class="categories">
+  <div class="products" id="products"></div>
+</section>
 
-            <div class="category" onclick="openCategory(0)">
-                <div class="number">01 / MUSIC</div>
-                <h3>PHONK</h3>
-                <p>Dark atmosphere</p>
-            </div>
+<section class="section">
+  <div class="support">
+    <h2>Потрібна допомога?</h2>
+    <p>Допоможемо підібрати флешку та відповімо на твої запитання.</p>
+    <a href="tel:+380668026133">☎ +380 66 802 61 33</a>
+    <a href="https://t.me/manger8192" target="_blank">✈ Написати в Telegram</a>
+  </div>
+</section>
 
-            <div class="category" onclick="openCategory(1)">
-                <div class="number">02 / MUSIC</div>
-                <h3>HIP-HOP</h3>
-                <p>Street sound</p>
-            </div>
-
-            <div class="category" onclick="openCategory(2)">
-                <div class="number">03 / MUSIC</div>
-                <h3>LO-FI</h3>
-                <p>Relax atmosphere</p>
-            </div>
-
-            <div class="category" onclick="openCategory(3)">
-                <div class="number">04 / MUSIC</div>
-                <h3>EDM</h3>
-                <p>Electronic sound</p>
-            </div>
-
-            <div class="category" onclick="openCategory(4)">
-                <div class="number">05 / MUSIC</div>
-                <h3>POP</h3>
-                <p>Popular tracks</p>
-            </div>
-
-            <div class="category" onclick="openCategory(5)">
-                <div class="number">06 / MUSIC</div>
-                <h3>ROCK</h3>
-                <p>Rock atmosphere</p>
-            </div>
-
-        </div>
-    </div>
-
-    <div id="musicPage">
-
-        <button class="back" onclick="goHome()">← НАЗАД</button>
-
-        <h2 class="music-title" id="musicTitle"></h2>
-
-        <p class="music-description" id="musicDescription"></p>
-
-        <div id="trackList"></div>
-
-    </div>
-
+<div class="footer">
+  ФЛЕШКИ © 2026 · МУЗИКА В ДОРОГУ
 </div>
 
-<div class="player">
+<!-- ORDER FORM -->
 
-    <div class="player-cover">
-        <div></div>
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+
+    <div class="modal-top">
+      <h2>Оформлення замовлення</h2>
+      <button class="close" onclick="closeOrder()">×</button>
     </div>
 
-    <div class="player-info">
-        <h4 id="trackName">Музика не вибрана</h4>
-        <p id="trackCategory">ФЛЕШКИ MUSIC</p>
-    </div>
+    <div class="selected-product" id="selectedProduct"></div>
 
-    <button class="play" id="playButton" onclick="toggleMusic()">▶</button>
+    <form id="orderForm">
 
-    <div id="progressBar">
-        <div id="progressFill"></div>
-    </div>
+      <div class="field">
+        <label>Ваше ім'я</label>
+        <input id="customerName" required placeholder="Як до вас звертатися?">
+      </div>
 
+      <div class="field">
+        <label>Номер телефону</label>
+        <input id="customerPhone" type="tel" required placeholder="+380...">
+      </div>
+
+      <div class="field">
+        <label>Місто</label>
+        <input id="customerCity" required placeholder="Ваше місто">
+      </div>
+
+      <div class="field">
+        <label>Спосіб доставки</label>
+        <select id="delivery">
+          <option>Нова пошта</option>
+          <option>Укрпошта</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        ПІДТВЕРДИТИ ЗАМОВЛЕННЯ
+      </button>
+
+    </form>
+  </div>
 </div>
 
-<audio id="audio"></audio>
+<div class="notice" id="notice"></div>
 
 <script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
 
-// TELEGRAM MINI APP
+// ТЕСТОВІ ТОВАРИ — ПОТІМ ЗАМІНИМО
 
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-
-// КАТЕГОРІЇ ТА МУЗИКА
-
-const categories = [
-    {
-        name: "PHONK",
-        description: "Темна атмосфера та потужний бас.",
-        tracks: []
-    },
-    {
-        name: "HIP-HOP",
-        description: "Ритм, біти та вулична музика.",
-        tracks: []
-    },
-    {
-        name: "LO-FI",
-        description: "Спокійна музика для відпочинку.",
-        tracks: []
-    },
-    {
-        name: "EDM",
-        description: "Електронна музика та енергія.",
-        tracks: []
-    },
-    {
-        name: "POP",
-        description: "Популярна музика та хіти.",
-        tracks: []
-    },
-    {
-        name: "ROCK",
-        description: "Гітара, драйв та потужний звук.",
-        tracks: []
-    }
+const products = [
+  {
+    id: 1,
+    name: "Музика в дорогу",
+    capacity: "16 ГБ",
+    genres: "Поп · Хіти · Українська",
+    price: 249,
+    icon: "💾"
+  },
+  {
+    id: 2,
+    name: "Ретро GOLD",
+    capacity: "32 ГБ",
+    genres: "80-ті · 90-ті · Ретро",
+    price: 299,
+    icon: "🎵"
+  },
+  {
+    id: 3,
+    name: "Український драйв",
+    capacity: "32 ГБ",
+    genres: "Українська · Поп · Рок",
+    price: 349,
+    icon: "🎶"
+  },
+  {
+    id: 4,
+    name: "Мікс для авто",
+    capacity: "64 ГБ",
+    genres: "Поп · Рок · EDM · Хіти",
+    price: 399,
+    icon: "🚗"
+  }
 ];
 
-// ВІДКРИТИ РОЗДІЛ
+let currentProduct = null;
 
-function openCategory(index) {
+function renderProducts() {
+  const container = document.getElementById("products");
 
-    const category = categories[index];
-
-    document.getElementById("home").style.display = "none";
-    document.getElementById("musicPage").style.display = "block";
-
-    document.getElementById("musicTitle").textContent = category.name;
-    document.getElementById("musicDescription").textContent = category.description;
-
-    const list = document.getElementById("trackList");
-    list.innerHTML = "";
-
-    if (category.tracks.length === 0) {
-
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "У цьому розділі поки немає музики.";
-
-        list.appendChild(empty);
-        return;
-    }
-
-    category.tracks.forEach(track => {
-
-        const item = document.createElement("div");
-        item.className = "track";
-
-        const name = document.createElement("span");
-        name.textContent = track.name;
-
-        const play = document.createElement("span");
-        play.textContent = "▶";
-
-        item.append(name, play);
-
-        item.onclick = () => playTrack(track, category.name);
-
-        list.appendChild(item);
-
-    });
+  container.innerHTML = products.map(product => `
+    <article class="product">
+      <div class="product-picture">
+        ${product.icon}
+        <small>${product.capacity}</small>
+      </div>
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <div class="genre">${product.genres}</div>
+        <div class="capacity">USB · ${product.capacity}</div>
+        <div class="price">${product.price} ₴</div>
+        <button class="buy-btn" onclick="openOrder(${product.id})">
+          ЗАМОВИТИ
+        </button>
+      </div>
+    </article>
+  `).join("");
 }
 
-// ПОВЕРНЕННЯ
+function openOrder(id) {
+  currentProduct = products.find(p => p.id === id);
 
-function goHome() {
-    document.getElementById("home").style.display = "block";
-    document.getElementById("musicPage").style.display = "none";
+  document.getElementById("selectedProduct").innerHTML =
+    `${currentProduct.name} · ${currentProduct.capacity}<br>
+     Ціна: ${currentProduct.price} ₴`;
+
+  document.getElementById("orderModal").classList.add("active");
 }
 
-// МУЗИЧНИЙ ПЛЕЄР
-
-const audio = document.getElementById("audio");
-
-function playTrack(track, category) {
-
-    audio.src = track.file;
-    audio.play();
-
-    document.getElementById("trackName").textContent = track.name;
-    document.getElementById("trackCategory").textContent = category;
-    document.getElementById("playButton").textContent = "Ⅱ";
-
+function closeOrder() {
+  document.getElementById("orderModal").classList.remove("active");
 }
 
-function toggleMusic() {
+function showNotice(message) {
+  const notice = document.getElementById("notice");
+  notice.textContent = message;
+  notice.classList.add("show");
 
-    if (!audio.src) return;
-
-    if (audio.paused) {
-        audio.play();
-        document.getElementById("playButton").textContent = "Ⅱ";
-    } else {
-        audio.pause();
-        document.getElementById("playButton").textContent = "▶";
-    }
-
+  setTimeout(() => {
+    notice.classList.remove("show");
+  }, 5000);
 }
 
-// ПРОГРЕС МУЗИКИ
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-audio.addEventListener("timeupdate", () => {
+  const order = {
+    product: currentProduct.name,
+    price: currentProduct.price,
+    name: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    city: document.getElementById("customerCity").value.trim(),
+    delivery: document.getElementById("delivery").value
+  };
 
-    if (audio.duration) {
+  if (!order.name || !order.phone || !order.city) {
+    showNotice("Заповніть усі поля.");
+    return;
+  }
 
-        const percent = audio.currentTime / audio.duration * 100;
+  // ПОКИ ЦЕ ТЕСТОВЕ ПІДТВЕРДЖЕННЯ.
+  // Реальне надсилання замовлення підключимо через сервер.
 
-        document.getElementById("progressFill").style.width =
-            percent + "%";
+  console.log("ТЕСТОВЕ ЗАМОВЛЕННЯ:", order);
 
-    }
+  closeOrder();
 
+  showNotice(
+    "✓ Замовлення сформовано! Це тестовий режим. Реальне надсилання адміністратору ще підключимо."
+  );
+
+  this.reset();
 });
 
-audio.addEventListener("ended", () => {
-    document.getElementById("playButton").textContent = "▶";
-});
-
-// ЗАВАНТАЖЕННЯ
-
-window.addEventListener("load", () => {
-
-    setTimeout(() => {
-
-        const loader = document.getElementById("loader");
-
-        loader.style.opacity = "0";
-
-        setTimeout(() => loader.remove(), 500);
-
-    }, 1900);
-
-});
-
+renderProducts();
 </script>
 
 </body>
